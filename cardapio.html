@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Cardápio e Pedidos - Confeitaria Rocha & Silva</title>
+    
+    <!-- Link para o nosso arquivo de CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- ========= CABEÇALHO E NAVEGAÇÃO ========= -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" alt="Logo da Confeitaria Rocha & Silva">
+            </a>
+
+            <ul class="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="cardapio.html">Cardápio/Pedidos</a></li>
+                <li><a href="sobre.html">Sobre Nós</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            
+            <div class="mobile-menu-icon">
+    <div class="line1"></div>
+    <div class="line2"></div>
+    <div class="line3"></div>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- ========= CONTEÚDO PRINCIPAL DA PÁGINA ========= -->
+    <main>
+        <div class="cardapio-container container">
+
+    <!-- ========= COLUNA DE PRODUTOS ========= -->
+    <div class="product-list">
+        
+        <!-- --- Seção Monte seu Bolo --- -->
+        <form id="monte-bolo" class="config-section">
+            <h2>Monte seu Bolo</h2>
+
+            <div class="option-group">
+                <h3>1) Escolha a Massa</h3>
+                <label><input type="radio" name="massa" value="Baunilha"> Baunilha</label>
+                <label><input type="radio" name="massa" value="Chocolate"> Chocolate</label>
+                <label><input type="radio" name="massa" value="Pão de Ló"> Pão de Ló</label>
+            </div>
+
+            <div class="option-group">
+                <h3>2) Escolha o Recheio</h3>
+                <label><input type="radio" name="recheio" value="Brigadeiro"> Brigadeiro</label>
+                <label><input type="radio" name="recheio" value="Doce de Leite"> Doce de Leite</label>
+                <label><input type="radio" name="recheio" value="Prestígio"> Prestígio</label>
+            </div>
+
+            <div class="option-group">
+                <h3>3) Escolha o Tamanho (Redondo)</h3>
+                <label><input type="radio" name="tamanho" value="P (15cm - 10 fatias)"> P (15cm - 10 fatias)</label>
+                <label><input type="radio" name="tamanho" value="M (20cm - 20 fatias)"> M (20cm - 20 fatias)</label>
+                <label><input type="radio" name="tamanho" value="G (25cm - 30 fatias)"> G (25cm - 30 fatias)</label>
+            </div>
+            
+            <button type="submit" class="btn">Adicionar Bolo ao Pedido</button>
+        </form>
+
+        <!-- --- Seção Doces --- -->
+        <section id="doces" class="config-section">
+    <h2>Doces e Individuais</h2>
+
+    <!-- Exemplo de item simples -->
+    <div class="doce-item">
+        <div class="doce-info">
+            <h4>Brigadeiro (O Cento)</h4>
+            <p>O clássico que todo mundo ama. Escolha até 2 sabores.</p>
+        </div>
+        <div class="doce-price">R$ 120,00</div>
+        <button class="btn btn-small" data-name="Cento de Brigadeiro" data-price="120.00" data-details="1 cento">Adicionar</button>
+    </div>
+
+    <div class="doce-item">
+        <div class="doce-info">
+            <h4>Beijinho (O Cento)</h4>
+            <p>Coco fresco e leite condensado.</p>
+        </div>
+        <div class="doce-price">R$ 120,00</div>
+        <button class="btn btn-small" data-name="Cento de Beijinho" data-price="120.00" data-details="1 cento">Adicionar</button>
+    </div>
+
+    <!-- Exemplo de item individual (fácil de adicionar no futuro) -->
+    <div class="doce-item">
+        <div class="doce-info">
+            <h4>Bolo de Pote</h4>
+            <p>Cremoso e na medida certa.</p>
+        </div>
+        <div class="doce-price">R$ 15,00</div>
+        <button class="btn btn-small" data-name="Bolo de Pote" data-price="15.00" data-details="1 unidade">Adicionar</button>
+    </div>
+</section>
+
+    </div>
+
+    <!-- ========= COLUNA DO CARRINHO/ORÇAMENTO ========= -->
+    <aside class="cart">
+        <h3>Resumo do Pedido</h3>
+        <div class="cart-items">
+            <!-- Os itens serão adicionados aqui pelo JavaScript -->
+            <p class="cart-empty">Seu carrinho está vazio.</p>
+        </div>
+        <div class="cart-total">
+            <strong>Total:</strong>
+            <span id="total-price">R$ 0,00</span>
+        </div>
+        <button class="btn btn-whatsapp">Finalizar Pedido via WhatsApp</button>
+        <button class="btn-text">Limpar Pedido</button>
+    </aside>
+
+</div>
+
+    </main>
+
+    <!-- ========= RODAPÉ ========= -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Confeitaria Rocha & Silva. Todos os direitos reservados.</p>
+            <!-- Adicionaremos links para redes sociais aqui mais tarde -->
+        </div>
+    </footer>
+
+    <!-- ========= LINK PARA O NOSSO JAVASCRIPT ========= -->
+    <!-- Colocamos no final para o site carregar mais rápido -->
+    <script src="assets/js/script.js"></script>
+    
+</body>
+</html>

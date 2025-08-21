@@ -1,0 +1,167 @@
+/* ===== GOOGLE FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700&display=swap');
+
+/* ===== CSS VARIABLES (NOSSAS REGRAS DE DESIGN) ===== */
+:root {
+  --font-title: 'Playfair Display', serif;
+  --font-body: 'Montserrat', sans-serif;
+  
+  --color-background: #FAF6F0; /* Creme */
+  --color-text: #4F2B24;       /* Marrom */
+  --color-primary: #E5338A;    /* Rosa-choque */
+  --color-white: #FFFFFF;
+
+  --container-width: 90%;
+  --container-width-max: 1200px;
+  
+  /* MUDANÇA: Adicionada uma variável para a altura do header, para reutilização */
+  --header-height: 80px;
+}
+
+/* ===== RESET GLOBAL (PARA GARANTIR CONSISTÊNCIA) ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ... seu CSS existente ... */
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+/* MUDANÇA: Adicione esta classe */
+/* Classe para bloquear a rolagem do body quando o menu estiver aberto */
+.body-no-scroll {
+  overflow: hidden;
+}
+
+/* ... o resto do seu CSS ... */
+/* ... (o restante do seu CSS base, que está ótimo, continua igual) ... */
+h1, h2, h3 { font-family: var(--font-title); color: var(--color-text); margin-bottom: 1rem; }
+p { line-height: 1.6; margin-bottom: 1rem; }
+a { color: var(--color-primary); text-decoration: none; transition: opacity 0.3s; }
+a:hover { opacity: 0.8; }
+img { max-width: 100%; height: auto; display: block; }
+.container { width: var(--container-width); max-width: var(--container-width-max); margin: 0 auto; padding: 4rem 0; }
+.btn { display: inline-block; padding: 12px 24px; background-color: var(--color-primary); color: var(--color-white); font-family: var(--font-body); font-weight: 700; border-radius: 8px; border: none; cursor: pointer; text-align: center; transition: background-color 0.3s; }
+.btn:hover { background-color: #d12a7a; color: var(--color-white); opacity: 1; }
+
+/* ===== ESTILOS DO HEADER E NAVEGAÇÃO ===== */
+header {
+    background-color: var(--color-white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--header-height); /* MUDANÇA: Altura fixa para o header */
+}
+
+header nav.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0; /* MUDANÇA: Removemos o padding vertical para controlar a altura com 'height' */
+    height: 100%;
+}
+
+.logo img {
+    max-height: 50px;
+}
+
+.nav-list {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-list a {
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+/* ... (as seções hero, products e about continuam iguais) ... */
+.hero { background-image: url('https://via.placeholder.com/1500x800.png/FAF6F0/4F2B24?text=Foto+Incrível+do+Bolo'); background-size: cover; background-position: center; color: var(--color-white); text-align: center; padding: 8rem 0; }
+.hero__content h1 { color: var(--color-white); font-size: 3rem; margin-bottom: 0.5rem; }
+.hero__content p { font-size: 1.2rem; margin-bottom: 2rem; }
+.products-section { text-align: center; }
+.products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+.product-card { background-color: var(--color-white); padding: 2rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.product-card img { margin-bottom: 1.5rem; border-radius: 4px; }
+.about-section { background-color: #F4ECE1; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+
+
+/* ===== ESTILOS DE RESPONSIVIDADE (MOBILE) ===== */
+
+.mobile-menu-icon {
+    display: none; /* Esconde o ícone em telas grandes por padrão */
+    cursor: pointer;
+    /* MUDANÇA: Resetamos estilos de botão para que ele pareça uma div */
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.mobile-menu-icon div {
+    width: 32px;
+    height: 2px;
+    background: var(--color-text);
+    margin: 8px;
+    transition: 0.3s;
+}
+
+/* Esta regra será aplicada em telas com 768px de largura ou menos */
+@media (max-width: 768px) {
+    /* --- Ajustes Gerais --- */
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+
+    /* --- Menu Mobile Funcional --- */
+    .nav-list {
+        /* MUDANÇA: Posição 'fixed' para cobrir a tela toda e não rolar com o fundo */
+        position: fixed; 
+        top: var(--header-height); /* Começa exatamente abaixo do header */
+        right: 0;
+        width: 70vw; /* Um pouco mais largo para melhor toque */
+        height: calc(100vh - var(--header-height)); /* Ocupa o resto da altura da tela */
+        background: var(--color-white);
+        
+        flex-direction: column;
+        /* MUDANÇA: Alinhamento ao topo para melhor UX */
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 2rem;
+        gap: 2rem;
+
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in;
+        
+        /* MUDANÇA: Sombra para destacar o menu do conteúdo */
+        box-shadow: -5px 0px 15px rgba(0,0,0,0.1);
+    }
+
+    .nav-list.active {
+        transform: translateX(0);
+    }
+
+    .mobile-menu-icon {
+        display: block; /* Faz o ícone aparecer SOMENTE no mobile */
+    }
+
+    /* --- Animação do X no ícone (seu código já estava perfeito) --- */
+    .mobile-menu-icon.toggle .line1 { transform: rotate(-45deg) translate(-8px, 8px); }
+    .mobile-menu-icon.toggle .line2 { opacity: 0; }
+    .mobile-menu-icon.toggle .line3 { transform: rotate(45deg) translate(-5px, -7px); }
+
+    /* --- Seções da Página Mobile (seu código já estava perfeito) --- */
+    .products-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+/* ... (Os estilos de cardápio, que não estão na index, continuam aqui por enquanto) ... */
+/* ... (Seu código CSS do cardápio está aqui) ... */
